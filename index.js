@@ -38,18 +38,38 @@ DATA.forEach(goal => {
 
     newGoalBlock.appendChild(goalInfoDiv)
 
+    var buttonsDiv = document.createElement("div");
+    buttonsDiv.classList.add("buttonsContainer");
+
     var goalAddButton = document.createElement("button");
     goalAddButton.addEventListener('click', function(e) {
     // Increase Amount and update DB
-        var indexOfGoal = e.target.parentNode.lastChild.textContent;
+        var indexOfGoal = e.target.parentNode.parentNode.lastChild.textContent;
         DATA[indexOfGoal][2] = DATA[indexOfGoal][2] + 1;
         saveLocalData();
-        e.target.parentNode.childNodes[1].lastChild.textContent = "Amount: " + DATA[indexOfGoal][2]
+        e.target.parentNode.parentNode.childNodes[1].lastChild.textContent = "Amount: " + DATA[indexOfGoal][2]
     }
    );
-    var goadAddButtonNodeText = document.createTextNode("Add");
-    goalAddButton.appendChild(goadAddButtonNodeText)
-    newGoalBlock.appendChild(goalAddButton)
+    var goalAddButtonNodeText = document.createTextNode("Add");
+    goalAddButton.appendChild(goalAddButtonNodeText)
+
+    buttonsDiv.appendChild(goalAddButton)
+
+    var goalRemoveButton = document.createElement("button");
+    goalRemoveButton.addEventListener('click', function(e) {
+    // Increase Amount and update DB
+        var indexOfGoal = e.target.parentNode.parentNode.lastChild.textContent;
+        DATA[indexOfGoal][2] = DATA[indexOfGoal][2] - 1;
+        saveLocalData();
+        e.target.parentNode.parentNode.childNodes[1].lastChild.textContent = "Amount: " + DATA[indexOfGoal][2]
+    }
+   );
+    var goalRemoveButtonNodeText = document.createTextNode("Remove");
+    goalRemoveButton.appendChild(goalRemoveButtonNodeText)
+
+    buttonsDiv.appendChild(goalRemoveButton)
+
+    newGoalBlock.appendChild(buttonsDiv)
 
     var idText = document.createElement("p");
     idText.classList.add("hidden");
